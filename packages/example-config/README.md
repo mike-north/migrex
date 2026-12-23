@@ -162,4 +162,4 @@ This package can be removed once:
 
 ## License
 
-UNLICENSED - This is an internal validation package
+MIT - This is an internal validation package
