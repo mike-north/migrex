@@ -1,5 +1,14 @@
 # @migrex/cli
 
+## 0.2.0-alpha.3
+
+### Patch Changes
+
+- [#17](https://github.com/mike-north/migrex/pull/17) [`dc50ddd`](https://github.com/mike-north/migrex/commit/dc50dddc4df56271e81fa771c63fc375949736b0) Thanks [@mike-north](https://github.com/mike-north)! - License Migrex under MIT. Every package now declares `"license": "MIT"` and ships the license text.
+
+- Updated dependencies [[`dc50ddd`](https://github.com/mike-north/migrex/commit/dc50dddc4df56271e81fa771c63fc375949736b0)]:
+  - @migrex/core@0.2.0-alpha.2
+
 ## 0.2.0-alpha.2
 
 ### Minor Changes
