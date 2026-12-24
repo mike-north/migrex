@@ -205,4 +205,4 @@ pnpm api:check
 
 ## License
 
-UNLICENSED
+MIT

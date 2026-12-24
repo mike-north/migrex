@@ -289,4 +289,4 @@ pnpm validate
 
 ## License
 
-UNLICENSED
+MIT

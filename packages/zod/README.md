@@ -305,4 +305,4 @@ pnpm api:update
 
 ## License
 
-UNLICENSED
+MIT
