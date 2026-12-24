@@ -1,5 +1,29 @@
 # @migrex/json-schema
 
+## 1.0.0-alpha.2
+
+### Major Changes
+
+- [#15](https://github.com/mike-north/migrex/pull/15) [`31e6714`](https://github.com/mike-north/migrex/commit/31e6714020e1804dccdce6778a897ad345af32d5) Thanks [@mike-north](https://github.com/mike-north)! - Replace Ajv with `@cfworker/json-schema`
+
+  `@migrex/json-schema` no longer depends on `ajv` or `ajv-formats`, so it installs from npm registries that block Ajv.
+
+  **Breaking changes:**
+  - `JsonSchemaPluginOptions.ajvOptions` is removed. Use the new `draft` (`'4' | '7' | '2019-09' | '2020-12'`, default `'7'`) and `allErrors` (default `true`) options instead. A recognised `$schema` URI in a schema overrides `draft`.
+  - `JsonSchemaPlugin.ajv` is removed. The plugin exposes `draft` instead.
+  - Ajv's strict mode is gone: unknown keywords and unknown formats are ignored rather than rejected.
+  - Schemas are still checked when compiled, but only against the draft-04 and draft-07 meta-schemas and every `$ref` must resolve (remote schemas are not fetched). Draft 2019-09 and 2020-12 schemas are not meta-validated.
+  - Error `message` text now comes from `@cfworker/json-schema` (for example `Instance type "number" is invalid. Expected "string".`). `code` is still the failing keyword. For `additionalProperties: false` and `additionalItems: false`, `path` now points at the offending property or item instead of its parent.
+  - Values JSON cannot represent (`undefined` at the root, `BigInt`, functions) produce a validation error with `code: 'type'` instead of throwing. Object properties set to `undefined` are treated as absent, as before.
+  - `NaN` and `Infinity` now pass `type: 'number'`, and `Infinity` passes `type: 'integer'`. Ajv rejected them.
+
+### Patch Changes
+
+- [#17](https://github.com/mike-north/migrex/pull/17) [`dc50ddd`](https://github.com/mike-north/migrex/commit/dc50dddc4df56271e81fa771c63fc375949736b0) Thanks [@mike-north](https://github.com/mike-north)! - License Migrex under MIT. Every package now declares `"license": "MIT"` and ships the license text.
+
+- Updated dependencies [[`dc50ddd`](https://github.com/mike-north/migrex/commit/dc50dddc4df56271e81fa771c63fc375949736b0)]:
+  - @migrex/core@0.2.0-alpha.2
+
 ## 1.0.0-alpha.1
 
 ### Minor Changes

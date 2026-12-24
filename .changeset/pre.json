@@ -14,10 +14,12 @@
     "@migrex/example-config": "0.1.0"
   },
   "changesets": [
+    "clear-mit-license",
     "cool-agents-learn",
     "dx-documentation-improvements",
     "dx-improvements",
     "friendly-files-rename",
+    "json-schema-drop-ajv",
     "strong-keys-hang",
     "sync-apis",
     "yaml-toml-support"
